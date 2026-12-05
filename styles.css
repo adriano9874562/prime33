@@ -1,0 +1,101 @@
+:root {
+  --primary: #b91c1c;
+  --primary-dark: #7f1d1d;
+  --secondary: #1e293b;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #cbd5e1;
+  --success: #15803d;
+  --warning: #d97706;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+body { background: var(--bg); color: var(--text); padding-bottom: 76px; }
+.container { max-width: 1080px; margin: 0 auto; padding: 0 1rem; }
+
+/* Header Desktop */
+.navbar { background: var(--secondary); color: #fff; padding: 0.9rem 0; position: sticky; top: 0; z-index: 20; }
+.nav-content { display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 0.75rem; }
+.logo-badge { background: var(--primary); color: #fff; width: 38px; height: 38px; border-radius: 8px; display: grid; place-items: center; font-weight: 900; }
+.brand h1 { font-size: 1.15rem; }
+.subtitle { font-size: 0.78rem; opacity: 0.85; }
+
+.desktop-nav { display: flex; gap: 0.5rem; }
+.desktop-nav .nav-btn { background: transparent; border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 0.5rem 0.95rem; border-radius: 6px; cursor: pointer; font-weight: 600; }
+.desktop-nav .nav-btn.active { background: var(--primary); border-color: var(--primary); }
+
+/* Estructura general */
+.main-layout { padding-top: 1.4rem; }
+.view-section { display: none; }
+.view-section.active { display: block; }
+.hero-banner { margin-bottom: 1.1rem; }
+.hero-banner h2 { color: var(--secondary); font-size: 1.45rem; }
+.hero-banner p, .muted-text { color: var(--muted); font-size: 0.92rem; }
+.section-title { margin-bottom: 0.85rem; color: var(--secondary); font-size: 1.1rem; }
+.section-header-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.15rem; box-shadow: 0 2px 5px rgba(0,0,0,0.04); }
+
+/* Filtros */
+.filter-bar { display: grid; grid-template-columns: 1.2fr 1fr 1fr auto; gap: 0.85rem; align-items: end; margin-bottom: 1.4rem; }
+label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 0.3rem; }
+select, input[type="date"], input[type="text"] {
+  width: 100%; padding: 0.6rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.92rem;
+}
+
+.btn-primary { background: var(--primary); color: #fff; border: none; padding: 0.68rem 1.1rem; border-radius: 6px; font-weight: 700; cursor: pointer; width: 100%; }
+.btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+.btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
+.btn-outline { margin-top: 0.75rem; padding: 0.48rem 0.9rem; border: 1px solid var(--primary); background: transparent; color: var(--primary); border-radius: 6px; font-weight: 600; cursor: pointer; }
+.btn-danger { background: #dc2626; color: #fff; border: none; padding: 0.45rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.82rem; font-weight: 600; }
+.btn-verify { background: var(--success); color: #fff; border: none; padding: 0.45rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.82rem; font-weight: 600; }
+
+/* Grid de Reserva */
+.booking-layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.25rem; align-items: start; }
+.rooms-stack { display: flex; flex-direction: column; gap: 0.75rem; }
+.room-item { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 2px solid var(--border); border-radius: 10px; padding: 1rem; cursor: pointer; transition: 0.15s; }
+.room-item:hover, .room-item.active { border-color: var(--primary); background: #fef2f2; }
+
+.form-group, .form-stack { display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.75rem; }
+.booking-panel .btn-primary { margin-top: 1rem; }
+
+.alert { margin-top: 0.85rem; padding: 0.75rem; border-radius: 6px; background: #dcfce7; color: #166534; font-size: 0.88rem; font-weight: 600; }
+.hidden { display: none; }
+
+/* Salas en Vivo y Mis Salas */
+.cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.status-legend { display: flex; gap: 1rem; font-size: 0.82rem; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+.dot.free { background: var(--success); }
+.dot.warning { background: var(--warning); }
+.dot.busy { background: var(--primary); }
+
+.badge { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 99px; margin-bottom: 0.45rem; }
+.badge-free { background: #dcfce7; color: #166534; }
+.badge-warning { background: #fef3c7; color: #92400e; }
+.badge-busy { background: #fee2e2; color: #991b1b; }
+
+.pin-box { background: #f1f5f9; border: 1px dashed var(--secondary); border-radius: 8px; padding: 0.65rem; text-align: center; margin: 0.65rem 0; }
+.pin-code { font-family: monospace; font-size: 1.35rem; font-weight: 900; letter-spacing: 3px; color: var(--primary); }
+
+.rules-list { padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.65rem; font-size: 0.92rem; color: var(--secondary); }
+
+/* Mobile Tab Bar */
+.mobile-tab-bar { display: none; }
+
+@media (max-width: 768px) {
+  .desktop-nav { display: none; }
+  .filter-bar, .booking-layout, .cards-grid { grid-template-columns: 1fr; }
+  .mobile-tab-bar {
+    display: flex; position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--surface); border-top: 1px solid var(--border); z-index: 30;
+  }
+  .mobile-tab-bar .nav-btn {
+    flex: 1; padding: 0.85rem 0.3rem; border: none; background: transparent;
+    font-weight: 700; font-size: 0.82rem; color: var(--muted); cursor: pointer;
+  }
+  .mobile-tab-bar .nav-btn.active { color: var(--primary); border-top: 3px solid var(--primary); }
+}

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BiblioCubo UPC | Reserva de Cubículos en Tiempo Real</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navegación Web (Barra Superior Horizontal) -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand">
+        <span class="logo-badge">BC</span>
+        <div>
+          <h1>BiblioCubo UPC</h1>
+          <p class="subtitle">Gestión de espacios de estudio grupal</p>
+        </div>
+      </div>
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <button class="nav-btn active" data-target="sec-reserva">Reserva</button>
+        <button class="nav-btn" data-target="sec-salas">Salas en Vivo</button>
+        <button class="nav-btn" data-target="sec-mis-salas">Mis Salas (<span id="badge-count">0</span>)</button>
+        <button class="nav-btn" data-target="sec-soporte">Soporte</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- SECCIÓN 1: Reserva -->
+    <section id="sec-reserva" class="view-section active">
+      <div class="hero-banner">
+        <h2>Reserva tu cubículo grupal sin recorrer pisos</h2>
+        <p>Filtra por piso y capacidad, elige tu bloque horario y obtén tu código de ingreso.</p>
+      </div>
+
+      <!-- Filtros de búsqueda -->
+      <form id="filter-form" class="card filter-bar">
+        <div>
+          <label for="filter-floor">Piso de Biblioteca</label>
+          <select id="filter-floor">
+            <option value="Todos">Todos los pisos (1 al 4)</option>
+            <option value="Piso 1">Piso 1 — Zona Silenciosa</option>
+            <option value="Piso 2">Piso 2 — Trabajo Colaborativo</option>
+            <option value="Piso 3">Piso 3 — Multimedia y Pizarras</option>
+            <option value="Piso 4">Piso 4 — Salas Amplias</option>
+          </select>
+        </div>
+        <div>
+          <label for="filter-capacity">Capacidad mínima</label>
+          <select id="filter-capacity">
+            <option value="2">2+ estudiantes</option>
+            <option value="4" selected>4+ estudiantes</option>
+            <option value="6">6+ estudiantes</option>
+          </select>
+        </div>
+        <div>
+          <label for="booking-date">Fecha</label>
+          <input type="date" id="booking-date" required />
+        </div>
+        <div>
+          <button type="submit" class="btn-primary">Buscar Cubículos</button>
+        </div>
+      </form>
+
+      <!-- Lista de cubículos filtrados + Panel de confirmación -->
+      <div class="booking-layout">
+        <div>
+          <h3 class="section-title">Cubículos Disponibles</h3>
+          <div id="available-rooms-list" class="rooms-stack">
+            <!-- Renderizado por JS -->
+          </div>
+        </div>
+
+        <aside class="card booking-panel">
+          <h3>Completar Reserva</h3>
+          <p id="selected-room-info" class="muted-text">Selecciona un cubículo disponible de la lista.</p>
+
+          <div class="form-group">
+            <label for="time-slot">Bloque Horario (máx. 2 horas)</label>
+            <select id="time-slot">
+              <option value="08:00 AM - 10:00 AM">08:00 AM - 10:00 AM</option>
+              <option value="10:00 AM - 12:00 PM">10:00 AM - 12:00 PM</option>
+              <option value="12:00 PM - 02:00 PM">12:00 PM - 02:00 PM</option>
+              <option value="02:00 PM - 04:00 PM">02:00 PM - 04:00 PM</option>
+              <option value="04:00 PM - 06:00 PM">04:00 PM - 06:00 PM</option>
+              <option value="06:00 PM - 08:00 PM">06:00 PM - 08:00 PM</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="student-code">Código de Estudiante</label>
+            <input type="text" id="student-code" placeholder="Ej. U20251F353" maxlength="12" />
+          </div>
+
+          <div class="form-group">
+            <label for="group-leader">Responsable del Grupo</label>
+            <input type="text" id="group-leader" placeholder="Ej. Juan Flores" />
+          </div>
+
+          <button id="confirm-booking-btn" class="btn-primary" disabled>Confirmar y Generar Código</button>
+          <div id="booking-feedback" class="alert hidden" role="status"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: Salas en Vivo -->
+    <section id="sec-salas" class="view-section">
+      <div class="section-header-row">
+        <h2 class="section-title">Estado de Cubículos en Tiempo Real</h2>
+        <div class="status-legend">
+          <span><i class="dot free"></i> Libre</span>
+          <span><i class="dot warning"></i> Por vencer (10 min)</span>
+          <span><i class="dot busy"></i> Ocupado</span>
+        </div>
+      </div>
+      <div id="live-rooms-grid" class="cards-grid">
+        <!-- Renderizado por JS -->
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: Mis Salas -->
+    <section id="sec-mis-salas" class="view-section">
+      <h2 class="section-title">Mis Cubículos Reservados y Códigos de Ingreso</h2>
+      <div id="my-bookings-list" class="cards-grid">
+        <!-- Renderizado por JS -->
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: Soporte -->
+    <section id="sec-soporte" class="view-section">
+      <h2 class="section-title">Normas de Uso y Reporte de Incidencias</h2>
+      <div class="cards-grid">
+        <article class="card">
+          <h3>Reglas de Puntualidad y Tolerancia</h3>
+          <ul class="rules-list">
+            <li>Ingresa tu <strong>código de verificación de 4 dígitos</strong> en el panel de la puerta dentro de los primeros 10 minutos.</li>
+            <li>El sistema envía una <strong>alerta automática 10 minutos antes</strong> de finalizar tu bloque horario.</li>
+            <li>Si el grupo no valida su ingreso a tiempo, el cubículo se libera automáticamente para otros alumnos.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Reportar Cubículo Ocupado Fuera de Horario</h3>
+          <p class="muted-text" style="margin-bottom: 0.75rem;">
+            ¿Tienes reserva activa pero el grupo anterior excedió su tiempo? Notifica al personal de piso al instante.
+          </p>
+          <form id="report-form" class="form-stack">
+            <input type="text" id="report-room" placeholder="Número de cubículo (Ej. C-204)" required />
+            <input type="text" id="report-student" placeholder="Tu código de estudiante" required />
+            <button type="submit" class="btn-primary">Enviar Alerta a Recepción</button>
+          </form>
+          <div id="report-feedback" class="alert hidden" role="status"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Navegación Móvil (Bottom Tab Bar de 4 pestañas) -->
+  <nav class="mobile-tab-bar" aria-label="Navegación móvil">
+    <button class="nav-btn active" data-target="sec-reserva">Reserva</button>
+    <button class="nav-btn" data-target="sec-salas">Salas</button>
+    <button class="nav-btn" data-target="sec-mis-salas">Mis Salas</button>
+    <button class="nav-btn" data-target="sec-soporte">Soporte</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
